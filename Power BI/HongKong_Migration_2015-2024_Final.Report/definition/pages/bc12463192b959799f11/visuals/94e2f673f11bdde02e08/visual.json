@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "94e2f673f11bdde02e08",
+  "position": {
+    "x": 0,
+    "y": 158,
+    "z": 1,
+    "height": 352,
+    "width": 724,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimYear"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "DimYear.Year",
+              "nativeQueryRef": "Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "WB Net Migration"
+                }
+              },
+              "queryRef": "FactMigration.WB Net Migration",
+              "nativeQueryRef": "WB Net Migration"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "CSD Net Movement"
+                }
+              },
+              "queryRef": "FactMigration.CSD Net Movement",
+              "nativeQueryRef": "CSD Net Movement"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactMigration"
+                  }
+                },
+                "Property": "WB Net Migration"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Migration estimates differ between World Bank and C&SD'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'World Bank annual estimates vs C&SD year estimates'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1922f72e8897ab3ae0b0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimYear"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "173df79fea3e7efd703f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactMigration"
+              }
+            },
+            "Property": "WB Net Migration"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4ddeca92c76021e91594",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactMigration"
+              }
+            },
+            "Property": "CSD Net Movement"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

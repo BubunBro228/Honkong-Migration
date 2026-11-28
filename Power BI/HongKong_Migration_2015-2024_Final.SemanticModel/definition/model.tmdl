@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ru-RU
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["WB_raw","CSD_raw","FactSentiment"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table WB_raw
+ref table CSD_raw
+ref table FactMigration
+ref table DimYear
+ref table DateTableTemplate_61303738-73b0-4ca9-9d26-98b89f8f428e
+ref table LocalDateTable_4b0aa83e-ca1a-49b2-b840-152f4ea8a401
+ref table DimSource
+ref table FactSentiment
+ref table LocalDateTable_c01d05e2-feb4-4e98-a049-d70b93a10505
+
+ref cultureInfo en-US
+

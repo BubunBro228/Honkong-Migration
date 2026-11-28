@@ -1,0 +1,54 @@
+table DimYear
+	lineageTag: 44810666-cf91-4697-ad28-ae1999e338fa
+
+	column Year
+		formatString: 0
+		lineageTag: 42512119-3e42-47e3-b6dd-3d57d10b913a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		formatString: General Date
+		lineageTag: b9a32439-0564-46a8-8b53-82e6567ddbc1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 78653ea1-c48c-4fb2-b2b2-79a0a8a21828
+			defaultHierarchy: LocalDateTable_4b0aa83e-ca1a-49b2-b840-152f4ea8a401.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase
+		lineageTag: 7735a668-97d4-4d95-a19a-7fee712fb98a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Phase]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimYear = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    GENERATESERIES(2015, 2024, 1),
+				    "Year", [Value],
+				    "Date", DATE([Value], 1, 1),
+				    "Phase",
+				        SWITCH(
+				            TRUE(),
+				            [Value] <= 2017, "2015-2017",
+				            [Value] <= 2019, "2018-2019",
+				            [Value] <= 2022, "2020-2022",
+				            "2023-2024"
+				        )
+				)
+
+	annotation PBI_Id = f8d9a80a34a3487d9a7e840c12eb1ab5
+

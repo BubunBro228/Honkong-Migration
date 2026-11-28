@@ -1,0 +1,18 @@
+relationship 78653ea1-c48c-4fb2-b2b2-79a0a8a21828
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimYear.Date
+	toColumn: LocalDateTable_4b0aa83e-ca1a-49b2-b840-152f4ea8a401.Date
+
+relationship f7b2431b-c27c-3db5-a53c-1aa23b9197cd
+	fromColumn: FactMigration.Year
+	toColumn: DimYear.Year
+
+relationship 33b82cea-28d5-1907-9ee2-de33190ce77a
+	fromColumn: FactMigration.SourceKey
+	toColumn: DimSource.SourceKey
+
+relationship f3642f75-d8fa-447a-a0b0-7996fed55831
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSentiment.month_start
+	toColumn: LocalDateTable_c01d05e2-feb4-4e98-a049-d70b93a10505.Date
+

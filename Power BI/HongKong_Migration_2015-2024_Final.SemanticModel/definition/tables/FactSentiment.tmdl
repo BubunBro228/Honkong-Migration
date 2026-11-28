@@ -1,0 +1,89 @@
+table FactSentiment
+	lineageTag: 59c5d50b-8f9f-41d9-b9f7-d7b190a47a94
+
+	column headline
+		dataType: string
+		lineageTag: 042e2ff8-a8d3-4ef0-a4ad-3df0a7cb1294
+		summarizeBy: none
+		sourceColumn: headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column published_date
+		dataType: string
+		lineageTag: ce1df2ab-3220-484a-ac79-10f7d0244d0b
+		summarizeBy: none
+		sourceColumn: published_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 46d98530-e069-473e-af7d-676b4fb31109
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 696eaacf-46a2-43f1-a6ef-5081677ff6f9
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: e6514351-09b4-4e58-92af-d2292d393de1
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: f3642f75-d8fa-447a-a0b0-7996fed55831
+			defaultHierarchy: LocalDateTable_c01d05e2-feb4-4e98-a049-d70b93a10505.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column sentiment_score
+		dataType: double
+		lineageTag: e7466805-5e84-437f-832c-80c300c62e75
+		summarizeBy: sum
+		sourceColumn: sentiment_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sentiment_label
+		dataType: string
+		lineageTag: ca54f959-2965-48d4-b83b-c1a8d407cd59
+		summarizeBy: none
+		sourceColumn: sentiment_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSentiment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Downloads\headlines_scored.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"sentiment_score", type number}}, "en-US")
+				in
+				    #"Changed Type with Locale"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

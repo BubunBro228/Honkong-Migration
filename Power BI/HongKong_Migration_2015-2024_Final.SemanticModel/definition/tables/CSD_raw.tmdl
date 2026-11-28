@@ -1,0 +1,129 @@
+table CSD_raw
+	lineageTag: eb3c2c58-419e-4f17-afe2-aac7d79c1be9
+
+	measure 'Total Headlines' =
+			
+			COUNTROWS(FactSentiment)
+		formatString: 0
+		lineageTag: 22b6bd43-4772-488e-a336-09703fc508de
+
+	measure 'Average Sentiment' =
+			
+			AVERAGE(FactSentiment[sentiment_score])
+		lineageTag: 586900d3-06fe-476c-99f2-376539c86c3e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Positive Headlines Share' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactSentiment),
+			        FactSentiment[sentiment_label] = "Positive"
+			    ),
+			    [Total Headlines]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b21add55-c3fa-437e-99d3-6ba314f67b7c
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a8ca02d-ac18-4955-8ee4-2e07efaa70b2
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReferenceTimePoint
+		dataType: string
+		lineageTag: fa823cf3-2261-4146-b54c-d9c7e00c2657
+		summarizeBy: none
+		sourceColumn: ReferenceTimePoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column Births_CSD
+		dataType: string
+		lineageTag: 9fcca0df-a8a4-4cfc-8911-c3ee3226cb30
+		summarizeBy: none
+		sourceColumn: Births_CSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Deaths_CSD
+		dataType: string
+		lineageTag: fc79d601-e92e-4190-a5eb-263795ad0f23
+		summarizeBy: none
+		sourceColumn: Deaths_CSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column NaturalChange_CSD
+		dataType: string
+		lineageTag: 4d33f283-b2aa-4546-927f-36e98e26418e
+		summarizeBy: none
+		sourceColumn: NaturalChange_CSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetMovement_CSD
+		dataType: string
+		lineageTag: 4fd517fe-b666-4345-8522-1355ac24bcf3
+		summarizeBy: none
+		sourceColumn: NetMovement_CSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: cd21fdbd-04fc-4818-8101-7d8489600b4a
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: f6de0d99-e59d-4a98-878a-acd1033cc2e3
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthsMinusDeaths_CSD
+		dataType: string
+		lineageTag: 4ec46600-6df2-46f4-9e05-065f6180cb90
+		summarizeBy: none
+		sourceColumn: BirthsMinusDeaths_CSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column NaturalChangeDiff
+		dataType: string
+		lineageTag: 88e0e932-46a9-4847-b8ae-428cdd06da20
+		summarizeBy: none
+		sourceColumn: NaturalChangeDiff
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetMovementCheck
+		dataType: string
+		lineageTag: 02029d1b-09e1-4dcb-b12e-805b4a1d0e25
+		summarizeBy: none
+		sourceColumn: NetMovementCheck
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CSD_raw = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\user\Downloads\CSD_HongKong_clean_2015-2024.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"ReferenceTimePoint", type text}, {"Births_CSD", type text}, {"Deaths_CSD", type text}, {"NaturalChange_CSD", type text}, {"NetMovement_CSD", type text}, {"Source", type text}, {"Unit", type text}, {"BirthsMinusDeaths_CSD", type text}, {"NaturalChangeDiff", type text}, {"NetMovementCheck", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

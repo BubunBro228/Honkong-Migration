@@ -1,0 +1,34 @@
+table DimSource
+	lineageTag: fb705da6-17c0-4cb8-affb-f529c4a233ba
+
+	column SourceKey
+		lineageTag: af129598-f6c6-4d09-b4fa-30c9086a685b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SourceKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceName
+		lineageTag: a66c21d1-ff4e-4af1-9ddc-059ec5e64bc8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SourceName]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSource = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "SourceKey", STRING,
+				    "SourceName", STRING,
+				    {
+				        {"WB", "World Bank"},
+				        {"CSD", "Hong Kong C&SD"}
+				    }
+				)
+
+	annotation PBI_Id = a2ccb67fadb547ef9b59b89294c06397
+
