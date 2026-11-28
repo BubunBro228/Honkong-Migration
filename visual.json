@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a8bdd09619b9e973454e",
+  "position": {
+    "x": 1902,
+    "y": 0,
+    "z": 6,
+    "height": 396,
+    "width": 18,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Potential Cooperation with Kazakhstan",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Talent Attraction",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Explore opportunities to attract qualified professionals in finance, IT and international business.",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Investment Cooperation",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Strengthen cooperation between Hong Kong financial institutions and the Astana International Financial Centre (AIFC).",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Technology and Education",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Develop joint FinTech projects, academic exchanges and professional training programmes",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#0e1a77"
+                    }
+                  },
+                  {
+                    "value": "."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

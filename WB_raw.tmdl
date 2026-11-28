@@ -1,0 +1,72 @@
+table WB_raw
+	lineageTag: 6b887044-571c-48cd-92cc-b3c3156418d9
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9af7010f-0ac4-4b1b-9211-ef82ad9894e3
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetMigration_WB
+		dataType: string
+		lineageTag: 3cad4488-43e9-43dd-a5af-cd49ffeb9c92
+		summarizeBy: none
+		sourceColumn: NetMigration_WB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 3ce814f7-334c-421a-9aa2-67c0ae54f9de
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: c885be52-5b53-4f19-aba9-5dd81199b259
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column IndicatorCode
+		dataType: string
+		lineageTag: 622fb12a-51b5-4ed8-8483-cfb53594a482
+		summarizeBy: none
+		sourceColumn: IndicatorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 69b78ed1-0059-450b-8b99-1f12fa42a4e6
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 3b6abefe-b9fe-483c-906a-e87b1f677b42
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WB_raw = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\WorldBank_HongKong_clean_2015-2024.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Year", Int64.Type}, {"NetMigration_WB", type text}, {"Country", type text}, {"Indicator", type text}, {"IndicatorCode", type text}, {"Source", type text}, {"Unit", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
