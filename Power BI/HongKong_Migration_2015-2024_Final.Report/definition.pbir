@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../HongKong_Migration_2015-2024_Final.SemanticModel"
+    }
+  }
+}

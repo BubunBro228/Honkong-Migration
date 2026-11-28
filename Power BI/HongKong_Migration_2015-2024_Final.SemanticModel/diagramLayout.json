@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 31.666666666666657,
+            "y": 79.333333333333343
+          },
+          "nodeIndex": "WB_raw",
+          "nodeLineageTag": "6b887044-571c-48cd-92cc-b3c3156418d9",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 302.33333333333331,
+            "y": 0
+          },
+          "nodeIndex": "CSD_raw",
+          "nodeLineageTag": "eb3c2c58-419e-4f17-afe2-aac7d79c1be9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 571.33333333333337,
+            "y": 93.333333333333343
+          },
+          "nodeIndex": "FactMigration",
+          "nodeLineageTag": "0bdc7162-1eb7-4049-8268-c0db74239f6b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 483.66666666666663,
+            "y": 351.66666666666663
+          },
+          "nodeIndex": "DimYear",
+          "nodeLineageTag": "44810666-cf91-4697-ad28-ae1999e338fa",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 169.33333333333326,
+            "y": 380
+          },
+          "nodeIndex": "DimSource",
+          "nodeLineageTag": "fb705da6-17c0-4cb8-affb-f529c4a233ba",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 823.66666666666674,
+            "y": 166
+          },
+          "nodeIndex": "FactSentiment",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

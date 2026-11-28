@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2798c280def503f0b824",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 337.2093023255814,
+    "width": 613.953488372093,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "Positive Years Share"
+                }
+              },
+              "queryRef": "FactMigration.Positive Years Share",
+              "nativeQueryRef": "Positive Years Share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

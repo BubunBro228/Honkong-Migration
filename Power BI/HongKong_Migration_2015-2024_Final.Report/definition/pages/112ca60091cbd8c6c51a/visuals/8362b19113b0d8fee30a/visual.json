@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8362b19113b0d8fee30a",
+  "position": {
+    "x": 0,
+    "y": 346.51162790697674,
+    "z": 1000,
+    "height": 337.2093023255814,
+    "width": 613.953488372093,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimYear"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "DimYear.Year",
+              "nativeQueryRef": "Year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "WB YoY Change"
+                }
+              },
+              "queryRef": "FactMigration.WB YoY Change",
+              "nativeQueryRef": "WB YoY Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "WB Net Migration"
+                }
+              },
+              "queryRef": "FactMigration.WB Net Migration",
+              "nativeQueryRef": "WB Net Migration"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMigration"
+                    }
+                  },
+                  "Property": "Migration Rank"
+                }
+              },
+              "queryRef": "FactMigration.Migration Rank",
+              "nativeQueryRef": "Migration Rank"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

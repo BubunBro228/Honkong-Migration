@@ -1,0 +1,210 @@
+table FactMigration
+	lineageTag: 0bdc7162-1eb7-4049-8268-c0db74239f6b
+
+	measure 'WB Net Migration' =
+			
+			CALCULATE(
+			    SUM(FactMigration[NetPersons]),
+			    DimSource[SourceKey] = "WB"
+			)
+		formatString: 0
+		lineageTag: 8479a6e8-836a-425b-88ac-28521233bff9
+
+	measure 'WB Previous Year' =
+			
+			VAR CurrentYear = SELECTEDVALUE(DimYear[Year])
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYear),
+			        CALCULATE(
+			            [WB Net Migration],
+			            FILTER(
+			                ALL(DimYear),
+			                DimYear[Year] = CurrentYear - 1
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 380bc3b9-bcc2-4671-bf0d-e583b7f4473b
+
+	measure 'WB YoY Change' =
+			
+			IF(
+			    NOT ISBLANK([WB Previous Year]),
+			    [WB Net Migration] - [WB Previous Year]
+			)
+		formatString: 0
+		lineageTag: d49f34bd-0522-48e3-8f2b-eea70d81761e
+
+	measure 'Positive Years Share' =
+			
+			DIVIDE(
+			    COALESCE(
+			        COUNTROWS(
+			            FILTER(
+			                VALUES(DimYear[Year]),
+			                [WB Net Migration] > 0
+			            )
+			        ),
+			        0
+			    ),
+			    COUNTROWS(
+			        FILTER(
+			            VALUES(DimYear[Year]),
+			            NOT ISBLANK([WB Net Migration])
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 729e6ff5-4dda-4c31-9c88-c7b660745604
+
+	measure 'Migration Rank' =
+			
+			IF(
+			    HASONEVALUE(DimYear[Year]),
+			    RANKX(
+			        ALLSELECTED(DimYear[Year]),
+			        [WB Net Migration],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: 2cb6d30f-4903-4688-8e69-52152253f643
+
+	measure 'CSD Net Movement' =
+			
+			IF(
+			    HASONEVALUE(DimYear[Year]),
+			    CALCULATE(
+			        SUM(FactMigration[NetPersons]),
+			        DimSource[SourceKey] = "CSD",
+			        FactMigration[Period] = "Mid-year"
+			    )
+			)
+		formatString: 0
+		lineageTag: 474d4657-7888-478f-b7f8-92783575d4a1
+
+	measure 'CSD Births' =
+			
+			IF(
+			    HASONEVALUE(DimYear[Year]),
+			    CALCULATE(
+			        SUM(FactMigration[Births]),
+			        DimSource[SourceKey] = "CSD",
+			        FactMigration[Period] = "Mid-year"
+			    )
+			)
+		lineageTag: 490a33c8-c7bb-49e0-983c-b7388456c9a0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CSD Deaths' =
+			
+			IF(
+			    HASONEVALUE(DimYear[Year]),
+			    CALCULATE(
+			        SUM(FactMigration[Deaths]),
+			        DimSource[SourceKey] = "CSD",
+			        FactMigration[Period] = "Mid-year"
+			    )
+			)
+		lineageTag: d4d6cf62-be74-4fc9-bfe7-329402af3a79
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Year
+		formatString: 0
+		lineageTag: d0072576-e8ec-425c-9475-3b13f850378b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceKey
+		lineageTag: 3cab791c-8b00-49d9-a5f7-085e121d722b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SourceKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		lineageTag: 389585cf-099a-4a3a-bf73-30590af4cfa4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Period]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetPersons
+		dataType: int64
+		formatString: 0
+		lineageTag: e3518ae8-9c2d-4baf-ab6a-0b0ac71e7e0c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NetPersons]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Births
+		lineageTag: c2b7799c-df30-454c-890b-fb6dabfa4b9c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Births]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Deaths
+		lineageTag: 6d8d610e-4501-438e-afac-d3ce68db9a21
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Deaths]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NaturalChange
+		lineageTag: e534c77e-b306-49e7-a579-ac8f18d390e6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NaturalChange]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactMigration = calculated
+		mode: import
+		source =
+				
+				UNION(
+				    SELECTCOLUMNS(
+				        WB_raw,
+				        "Year", WB_raw[Year],
+				        "SourceKey", "WB",
+				        "Period", "Annual",
+				        "NetPersons", WB_raw[NetMigration_WB],
+				        "Births", BLANK(),
+				        "Deaths", BLANK(),
+				        "NaturalChange", BLANK()
+				    ),
+				    SELECTCOLUMNS(
+				        CSD_raw,
+				        "Year", CSD_raw[Year],
+				        "SourceKey", "CSD",
+				        "Period", CSD_raw[ReferenceTimePoint],
+				        "NetPersons", CSD_raw[NetMovement_CSD] * 1000,
+				        "Births", CSD_raw[Births_CSD] * 1000,
+				        "Deaths", CSD_raw[Deaths_CSD] * 1000,
+				        "NaturalChange", CSD_raw[NaturalChange_CSD] * 1000
+				    )
+				)
+
+	annotation PBI_Id = 781374bba06a47c7bda215b1146a326e
+
